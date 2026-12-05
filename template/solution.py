@@ -1,8 +1,3 @@
-# /// script
-# requires-python = ">=3.15"
-# dependencies = []
-# ///
-
 from argparse import ArgumentParser
 from pathlib import Path
 

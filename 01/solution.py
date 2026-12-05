@@ -7,6 +7,8 @@ from argparse import ArgumentParser
 from pathlib import Path
 
 
+
+
 if __name__ == '__main__':
 
     parser = ArgumentParser()
@@ -14,6 +16,13 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     # <solution>
-    print(f"File: {args.filename}")
+    count = {}   # could use defaultdict or counter, but this is more fun
+    with args.filename.open('r') as f:
+        print(dir(f))
+
+
+
+
+
     # </solution>
 
