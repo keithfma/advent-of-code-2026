@@ -7,7 +7,7 @@ agentic whirlwind of everyday work.
 
 * Each day's solution lives in a separate folder (e.g., `01`)
 * A minimal template lives in `template` to init new days
-* Run the solution with `uv run 01/solution.py <file>`
+* Run the solution with `uv run solution.py <file>`
 * Type check with `uv check`
 * Poke around with `uv run ipython`
 * Have fun!
