@@ -22,7 +22,7 @@ if __name__ == '__main__':
 
     # get the top n
     # being clever here: this will sort the keys (ids) by the value for each
-    ordered = sorted(count, key=count.get, reverse=True)
+    ordered = sorted(count, key=count.get, reverse=True)  # ty: ignore[no-matching-overload]
 
     print(f'Part 1: {prod(ordered[:3])}')
     print(f'Part 2: {prod(ordered[-3:])}')
