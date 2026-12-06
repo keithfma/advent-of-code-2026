@@ -5,6 +5,8 @@ from collections import Counter
 
 
 POSITIONS: Final[dict[str, int]] = {char: pos for pos, char in enumerate('roygbv')}
+
+
 NUM_POSITIONS: Final[int] = len(POSITIONS)
 
 
@@ -18,6 +20,7 @@ def load_instructions(p: Path) -> list[int]:
 
 
 def dist(start: int, end: int) -> int:
+    """Return distance traveled between two postions"""
     if end > start:
         return end - start
     else:
@@ -35,6 +38,33 @@ def part_1() -> None:
     print(f'Part 1: {traveled}')
 
 
+def part_2() -> None:
+    """Part 2: Rearrange instructions for maximum distance
+    longest distance is to self, then to the prev position
+    """
+
+    instr = load_instructions(args.file)
+
+    # map from position to num visits to that position
+    visits = Counter(instr)
+    visits[0] += 1  # account for the initial position
+
+    traveled = 0
+
+    # first, count up travel from each position to the same position
+    for position, count in visits.items():
+        traveled += (count - 1) * NUM_POSITIONS
+
+    # then, count up travel from each position to the farthest next position
+    cur = 0
+    for nxt in reversed(range(1, NUM_POSITIONS)):
+        if nxt in visits:
+            traveled += dist(cur, nxt)
+            cur = nxt
+
+    print(f'Part 2: {traveled}')
+
+
 if __name__ == '__main__':
 
     parser = ArgumentParser()
@@ -42,40 +72,4 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     part_1()
-
-    # part 2: rearrange for maximum distance
-    # longest distance is to self, then to the prev position
-    instr = load_instructions(args.file)
-
-    # map from position to num visits to that position
-    visits = Counter(instr)
-    visits[0] += 1  # account for the initial position
-    print(f'{visits=}')
-
-    traveled = 0
-
-    # first, count up travel from each position to the same position
-    for position, count in visits.items():
-        traveled += (count - 1) * NUM_POSITIONS
-        print(f'{position=},{count=},{traveled=}')
-
-    # then, count up travel from each position to the farthest next position
-    cur = 0
-    for nxt in reversed(range(1, NUM_POSITIONS)):
-        if nxt in visits:
-            traveled += dist(cur, nxt)
-            print(f'{cur=},{nxt=},{traveled=}')
-            cur = nxt
-
-    print(f'Part 2: {traveled}')
-
-
-
-
-
-
-
-
-
-    # </solution>
-
+    part_2()
